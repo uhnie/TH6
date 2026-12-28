@@ -1,0 +1,350 @@
+{
+  "info": {
+    "_postman_id": "bth6-integration-collection-2026",
+    "name": "BTH6 – Integration & Testing",
+    "description": "Kiểm thử quy trình mua hàng qua TH3, TH4, TH5; xác thực bằng JWT TH2.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Lấy danh sách sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_product}}/products",
+        "description": "TH3 – lấy sản phẩm trước khi mua."
+      }
+    },
+    {
+      "name": "2. Tạo đơn hàng",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_order}}/orders",
+        "description": "TH4 – tạo đơn hàng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Nguyen Van A\",\n  \"customer_email\": \"a@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. Thêm sản phẩm vào đơn hàng",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_order}}/order_items",
+        "description": "TH4 – thêm sản phẩm vào đơn hàng.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"{{order_id}}\",\n  \"product_id\": 1,\n  \"quantity\": 1,\n  \"unit_price\": 100000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Cập nhật tồn kho",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_product}}/products/{{product_id}}",
+        "description": "TH3 – ví dụ tồn kho mới sau khi bán 1 sản phẩm.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stock_quantity\": 9\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Hoàn tất đơn hàng",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_order}}/orders/{{order_id}}",
+        "description": "TH4 – cập nhật trạng thái.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "6. Tạo báo cáo đơn hàng",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/orders",
+        "description": "TH5 – tổng doanh thu, chi phí, lợi nhuận.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"{{order_id}}\",\n  \"total_revenue\": 100000,\n  \"total_cost\": 70000,\n  \"total_profit\": 30000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7. Tạo báo cáo sản phẩm",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/products",
+        "description": "TH5 – báo cáo chi tiết sản phẩm.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_report_id\": \"{{order_report_id}}\",\n  \"product_id\": \"{{product_id}}\",\n  \"total_sold\": 1,\n  \"revenue\": 100000,\n  \"cost\": 70000,\n  \"profit\": 30000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8. Danh sách báo cáo đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/orders",
+        "description": ""
+      }
+    },
+    {
+      "name": "9. Chi tiết báo cáo đơn hàng",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/orders/{{order_report_id}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "10. Danh sách báo cáo sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/products",
+        "description": ""
+      }
+    },
+    {
+      "name": "11. Chi tiết báo cáo sản phẩm",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/products/{{product_report_id}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "12. Xóa báo cáo đơn hàng",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/orders/{{order_report_id}}",
+        "description": ""
+      }
+    },
+    {
+      "name": "13. Xóa báo cáo sản phẩm",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base_report}}/reports/products/{{product_report_id}}",
+        "description": ""
+      }
+    }
+  ]
+}
